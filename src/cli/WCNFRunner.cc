@@ -76,6 +76,12 @@ int WCNFRunner<TLit, TWeight>::Run(const string& wcnf_file_path,
 
   // Solver initialization
 
+  if (solver_options.use_initial_solver &&
+      solver_options.initial_solver_type == SolverType::KISSAT) {
+    solver_options.initial_solver_params["simplifymaxclauses"] = "1500000";
+    solver_options.initial_solver_params["fastelmaxclauses"] = "3000000";
+  }
+
   solver = make_unique<Solver<TLit, TWeight>>(solver_type, sat_solver_params,
                                               solver_options);
 

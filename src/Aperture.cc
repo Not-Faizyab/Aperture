@@ -144,9 +144,9 @@ template <ValidLiteral TLit, ValidWeight TWeight>
 unique_ptr<SatSolver<TLit>> Solver<TLit, TWeight>::BuildSecondarySolver(
     SolverType solver_type, Lits<TLit> lits, bool fix_target_polarities,
     bool bump_target_scores) {
-  unordered_map<string, string> sat_solver_params;
   unique_ptr<SatSolver<TLit>> secondary_solver =
-      SolverFactory<TLit>::CreateSolver(solver_type, sat_solver_params);
+      SolverFactory<TLit>::CreateSolver(solver_type,
+                                        solver_options_.initial_solver_params);
   TLit max_var = MaxVar();
   for (int var = 1; var <= max_var; ++var) {
     secondary_solver->NewVar();
@@ -169,9 +169,9 @@ template <ValidLiteral TLit, ValidWeight TWeight>
 unique_ptr<SatSolver<TLit>> Solver<TLit, TWeight>::BuildSecondarySolver(
     SolverType solver_type, WLits<TLit, TWeight> wlits,
     bool fix_target_polarities, bool bump_target_scores) {
-  unordered_map<string, string> sat_solver_params;
   unique_ptr<SatSolver<TLit>> secondary_solver =
-      SolverFactory<TLit>::CreateSolver(solver_type, sat_solver_params);
+      SolverFactory<TLit>::CreateSolver(solver_type,
+                                        solver_options_.initial_solver_params);
   TLit max_var = MaxVar();
   for (int var = 1; var <= max_var; ++var) {
     secondary_solver->NewVar();

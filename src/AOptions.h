@@ -1,6 +1,7 @@
 #pragma once
 
 #include <string>
+#include <unordered_map>
 
 #include "ATypes.h"
 #include "logging/Logger.h"
@@ -35,6 +36,7 @@ struct SolverOptions {
 
   bool use_initial_solver = false;
   SolverType initial_solver_type = SolverType::KISSAT;
+  std::unordered_map<std::string, std::string> initial_solver_params;
   uint64_t conflict_threshold = 10000000;
   int polosat_max_epochs = 1000000;
   bool polosat_update_bits_on_each_sat_model = true;

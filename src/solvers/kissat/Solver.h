@@ -1,6 +1,8 @@
 #pragma once
 
+#include <cstdint>
 #include <stdexcept>
+#include <string>
 #include <unordered_map>
 
 #include "../SatSolver.h"
@@ -34,5 +36,8 @@ class KissatSatSolver final : public SatSolver<TLit> {
  private:
   kissat* kissat_;
   TLit max_var_;
+  uint64_t num_clauses_ = 0;
+  uint64_t simplify_max_clauses_ = 0;
+  uint64_t fastel_max_clauses_ = 0;
 };
 };  // namespace Aperture

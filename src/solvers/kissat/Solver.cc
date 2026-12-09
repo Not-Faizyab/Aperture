@@ -12,6 +12,12 @@ KissatSatSolver<TLit>::KissatSatSolver(
     const unordered_map<string, string>& params)
     : kissat_(kissat_init()), max_var_(0) {
   kissat_set_option(kissat_, "quiet", 1);
+  if (params.find("simplifymaxclauses") != params.end()) {
+    simplify_max_clauses_ = stoull(params.at("simplifymaxclauses"));
+  }
+  if (params.find("fastelmaxclauses") != params.end()) {
+    fastel_max_clauses_ = stoull(params.at("fastelmaxclauses"));
+  }
 }
 
 template <ValidLiteral TLit>
@@ -28,6 +34,7 @@ bool KissatSatSolver<TLit>::AddClause(Lits<TLit> clause) {
     kissat_add(kissat_, lit);
   }
   kissat_add(kissat_, 0);
+  ++num_clauses_;
   return true;
 }
 
@@ -67,6 +74,12 @@ SolverStatus KissatSatSolver<TLit>::Solve(Lits<TLit> assumps,
   for (TLit lit : assumps) {
     kissat_add(kissat_, lit);
     kissat_add(kissat_, 0);
+  }
+  if (simplify_max_clauses_ > 0 && num_clauses_ > simplify_max_clauses_) {
+    kissat_set_option(kissat_, "simplify", 0);
+  }
+  if (fastel_max_clauses_ > 0 && num_clauses_ > fastel_max_clauses_) {
+    kissat_set_option(kissat_, "fastel", 0);
   }
   kissat_set_conflict_limit(kissat_, conflict_threshold);
   int res = kissat_solve(kissat_);
